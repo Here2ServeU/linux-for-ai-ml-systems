@@ -6,6 +6,10 @@ A hands-on course by **Emmanuel Naweji** · Transformed 2 Succeed (T2S).
 For beginners and working pros who build, train or serve AI models and want to
 stop being scared of the server underneath.
 
+These are the lab files for the course
+**[Linux for Super Intelligence and Machine Learning Systems](https://www.transformed2succeed.com/courses/linux-for-ai-ml-systems/)**,
+course 1 of 12 in *Zero to AI/ML Systems Engineering*. Module 1 is a free preview.
+
 📚 **Part of the T2S course library at [transformed2succeed.com/membership](https://www.transformed2succeed.com/membership).**
 Subscribe once and get access to **all** T2S courses.
 
@@ -18,12 +22,19 @@ Subscribe once and get access to **all** T2S courses.
 
 | Module | Title | You'll be able to | Status |
 |:-:|---|---|:-:|
-| 1 | [The Machine Under Your Model](modules/module-1) | Walk onto a server you've never seen and find 3 problems | ✅ Ready |
-| 2 | [Feed the Model](modules/module-2) | Run a disk, permissions and secrets pre-flight before a training job | 🛠 Coming |
-| 3 | [Keep It Alive](modules/module-3) | Find, watch and stop the processes that serve your model | 🛠 Coming |
+| 1 | [The Machine Under Your Model](modules/module-1) | Walk onto a server you've never seen and find 3 problems: disk, startup, duplicate | ✅ Ready |
+| 2 | [Feed the Model](modules/module-2) | Check Space, Owner and Secret before you spend one GPU hour | ✅ Ready |
+| 3 | [Keep It Alive](modules/module-3) | Find, watch and stop the processes around your model, polite first | ✅ Ready |
 
-Each module is ~45 minutes: short sections, one idea each, and a lab that
-scores you at the end.
+Every module: short sections, one idea each, and a lab that scores you **3 / 3** at the end.
+
+| Module | Build the lab | Score it |
+|:-:|---|---|
+| 1 | `cd modules/module-1/scripts && python3 make_server.py` | `bash check_answers.sh ...` in `~/ai-server` |
+| 2 | `cd modules/module-2/scripts && python3 make_job.py` | `bash preflight.sh` in `~/ai-job` |
+| 3 | `cd modules/module-3/scripts && bash start_lab.sh` | `bash check_answers.sh ...` in `~/slow-server` |
+
+Already cloned? Get the newest labs with `cd ~/linux-for-ai-ml && git pull`.
 
 ## Start in 3 steps
 
@@ -70,9 +81,9 @@ cd ~/ai-server && cat README-FIRST.txt
 linux-for-ai-ml/
 ├── setup/              # doctor.sh + how to get Linux on any computer
 ├── modules/
-│   ├── module-1/       # The Machine Under Your Model (lab + guide)
-│   ├── module-2/       # Feed the Model
-│   └── module-3/       # Keep It Alive
+│   ├── module-1/       # The Machine Under Your Model: make_server.py, check_answers.sh
+│   ├── module-2/       # Feed the Model: make_job.py, preflight.sh
+│   └── module-3/       # Keep It Alive: start_lab.sh, check_answers.sh, stop_lab.sh, systemd/
 ├── docs/cheatsheet.md  # every command from the course on one page
 ├── .devcontainer/      # one-click Codespaces setup
 └── .github/workflows/  # CI: runs every lab end to end on Ubuntu 24.04
@@ -80,10 +91,14 @@ linux-for-ai-ml/
 
 ## Share your win
 
-Finished Module 1 with **3 / 3**? Post it:
+Finished a module with **3 / 3**? Post it:
 
 > *The 4-question server checkup: `pwd` · `du -sh * | sort -h` · `grep -rn ERROR logs` · `sha256sum`.
 > I ran it on a server I'd never seen and found 3 problems. Try it.*
+
+> *Before one GPU hour: Space, Owner, Secret. My pre-flight said NO-GO three times. Then GO.*
+
+> *Slow model, screaming fan: find it, watch it, stop it. Polite first.*
 
 ## Get every course
 

@@ -1,0 +1,32 @@
+# An example systemd unit for a model server. Read it, line by line.
+# On a real server it would live at /etc/systemd/system/llm-serve.service
+#
+#   sudo systemctl daemon-reload            # tell systemd about a new or changed unit
+#   sudo systemctl enable --now llm-serve   # start it now, and on every boot
+#   systemctl status llm-serve              # is it running? PID? last log lines?
+#   journalctl -u llm-serve -f              # follow its logs live
+#   sudo systemctl restart llm-serve        # stop + start
+
+[Unit]
+Description=LLM inference server (llama-3-8b)
+# Start only after the network is up
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Run as a normal user, never root
+User=llm
+Group=llm
+WorkingDirectory=/opt/llm-serve
+# Secrets come from a locked file (chmod 600), not from this unit (Module 2)
+EnvironmentFile=/etc/llm-serve/env
+ExecStart=/opt/llm-serve/venv/bin/python -m server --config /opt/llm-serve/configs/serve.yaml
+# Bring it back if it crashes, but not in a tight loop
+Restart=on-failure
+RestartSec=5
+# Polite first: SIGTERM, wait 30 s, then SIGKILL (Module 3, section 3.3)
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

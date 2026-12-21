@@ -36,3 +36,101 @@ jobs:
 
       - name: Reset works
         run: cd modules/module-1/scripts && python3 make_server.py --reset
+
+  module-2:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Doctor
+        run: bash setup/doctor.sh
+
+      - name: Build the job
+        run: cd modules/module-2/scripts && python3 make_job.py
+
+      - name: Pre-flight refuses at 0 / 3
+        working-directory: /home/runner/ai-job
+        run: |
+          set -e
+          bash preflight.sh > out.txt || true
+          grep -q 'Score: 0 / 3' out.txt
+          if bash train.sh; then exit 1; fi
+
+      - name: Deleting before proving is caught
+        run: |
+          set -e
+          cd /home/runner/ai-job && rm -r checkpoints/run-07
+          bash preflight.sh > out.txt || true
+          grep -q 'Data lost' out.txt
+          cd $GITHUB_WORKSPACE/modules/module-2/scripts && python3 make_job.py --reset
+
+      - name: Fix Space, Owner, Secret and score 3 / 3
+        working-directory: /home/runner/ai-job
+        run: |
+          set -e
+          (cd ../ai-archive/run-07 && ! sha256sum -c --quiet SHA256SUMS)
+          cp checkpoints/run-07/step-7000.pt ../ai-archive/run-07/
+          (cd ../ai-archive/run-07 && sha256sum -c --quiet SHA256SUMS)
+          rm -r checkpoints/run-07
+          chmod 644 datasets/train.jsonl
+          echo "HF_TOKEN=$(grep hf_token configs/train.yaml | awk '{print $2}')" > .env
+          chmod 600 .env
+          sed -i '/^hf_token:/d' configs/train.yaml
+          set -a; source .env; set +a
+          bash preflight.sh | tee out.txt
+          grep -q 'Score: 3 / 3' out.txt
+          bash train.sh | grep -q 'GO: run-08 started'
+
+      - name: Never 777
+        working-directory: /home/runner/ai-job
+        run: |
+          set -e
+          chmod 777 datasets/train.jsonl
+          set -a; source .env; set +a
+          bash preflight.sh > out.txt || true
+          grep -q 'NO-GO. Owner' out.txt || grep -q '\[NO-GO\] Owner' out.txt
+          grep -q 'Score: 2 / 3' out.txt
+
+  module-3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Doctor
+        run: bash setup/doctor.sh
+
+      - name: Start the slow server
+        run: cd modules/module-3/scripts && bash start_lab.sh
+
+      - name: Missions match the guide
+        working-directory: /home/runner/slow-server
+        run: |
+          set -e
+          sleep 2
+          bash ask.sh | grep -q '"latency_ms": 2'
+          ps -o comm= --sort=-%cpu -C llm-serve,embed-reindex,cache-warmer | head -1 | grep -qx embed-reindex
+          ps -o comm= --sort=-rss  -C llm-serve,embed-reindex,cache-warmer | head -1 | grep -qx cache-warmer
+          pgrep -a llm-serve | grep -q lab_procs.py
+
+      - name: Stop them safely and score 3 / 3
+        working-directory: /home/runner/slow-server
+        run: |
+          set -e
+          P=$(pgrep -x llm-serve)
+          kill $(pgrep -x embed-reindex) $(pgrep -x cache-warmer)
+          sleep 2
+          grep -q 'exiting cleanly' logs/embed-reindex.log
+          grep -q 'ignoring it' logs/cache-warmer.log
+          kill -9 $(pgrep -x cache-warmer)
+          sleep 1
+          bash check_answers.sh embed-reindex cache-warmer "$P" | tee out.txt
+          grep -q 'Score: 3 / 3' out.txt
+          grep -q 'Server rescued' out.txt
+          bash ask.sh | grep -qE '"latency_ms": 4[0-9],'
+
+      - name: Clean up and reset work
+        run: |
+          set -e
+          bash /home/runner/slow-server/stop_lab.sh
+          cd modules/module-3/scripts && bash start_lab.sh && bash start_lab.sh --reset
+          bash /home/runner/slow-server/stop_lab.sh

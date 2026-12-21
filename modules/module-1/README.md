@@ -5,16 +5,20 @@ and read it, and you can fix it.
 
 **Memory hook:** File at rest. Process at work.
 
-~45 min · 6 sections · 1 lab
+6 sections · 1 lab · free preview at
+[transformed2succeed.com](https://www.transformed2succeed.com/courses/linux-for-ai-ml-systems/)
 
-| # | Section | Time | The one idea |
-|:-:|---|:-:|---|
-| 01 | Where Does a Model Live? | ~6 min | 8B params × 2 bytes ≈ 16 GB: a model is a file you can measure. |
-| 02 | The House Map | ~8 min | One tree from `/`. Every room has one job. Absolute vs relative paths. |
-| 03 | Talk to the Machine | ~8 min | A command is a sentence: program, flags, argument. Nine moves. |
-| 04 | Find, Inspect, Measure | ~7 min | Measure before you move: `find`, `du`/`df`, `head`/`grep`/`file`. |
-| 05 | Pipes: Small Tools, Big Answers | ~6 min | `du -ah \| sort -rh \| head -3`: one question, one answer. |
-| 06 | Build It: Map a Server You've Never Seen | ~10 min | Find the disk hog, the path typo and the duplicate model. |
+| # | Section | The one idea |
+|:-:|---|---|
+| 1.1 | File at Rest, Process at Work | 8B params × 2 bytes ≈ 16 GB (4-bit ≈ 5 GB): a model is a file you can measure, and a process when it runs. |
+| 1.2 | The House Map: Every Room Has One Job | One tree from `/`. `/home` desk, `/etc` rule book, `/var/log` diary, `/dev` GPUs, `/proc` live feed. Absolute vs relative paths. |
+| 1.3 | Talk to the Machine: A Command Is a Sentence | Program (verb), flags (how), argument (what). `--help` and `man`: look it up, don't memorise. |
+| 1.4 | Nine Moves, Then Find, Inspect, Measure | `pwd ls cd cat less head tail Tab Ctrl-C`, then measure before you move: `find`, `du`/`df`, `grep`/`file`. |
+| 1.5 | The Four-Question Checkup and Pipes | Where am I, what's big, what's wrong, what's doubled. `du -ah \| sort -rh \| head -3`. |
+| 1.6 | Build It: Map a Server You've Never Seen | Find the disk hog, the path typo and the duplicate model. Fix it, score 3 / 3. |
+
+Where AI files usually live: `~/.cache/huggingface` (downloads), `/opt/models` (shared models),
+`/var/log` (what went wrong), `/dev/nvidia0` (the GPU).
 
 ---
 

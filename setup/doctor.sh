@@ -86,7 +86,15 @@ done
 if [ -z "$missing" ]; then ok "core tools (du df find grep sed sort head sha256sum)"
 else bad "core tools, missing:$missing" "$install coreutils findutils grep sed"; fi
 
-# 5. Free disk in $HOME (labs need about 1 GB)
+# 5. Tools for Modules 2 and 3 (permissions, processes)
+missing=""
+for t in stat chmod ps pgrep pkill kill free top setsid; do
+  command -v "$t" >/dev/null 2>&1 || missing="$missing $t"
+done
+if [ -z "$missing" ]; then ok "process + permission tools (stat chmod ps pgrep kill free top)"
+else bad "process tools, missing:$missing" "$install procps coreutils util-linux"; fi
+
+# 6. Free disk in $HOME (labs need about 1 GB)
 free_kb=$(df -Pk "$HOME" | awk 'NR==2 {print $4}')
 if [ "${free_kb:-0}" -ge 1048576 ]; then
   ok "free disk in \$HOME: $((free_kb / 1024 / 1024)) GB"
