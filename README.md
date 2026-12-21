@@ -7,7 +7,7 @@ For beginners and working pros who build, train or serve AI models and want to
 stop being scared of the server underneath.
 
 These are the lab files for the course
-**[Linux for Super Intelligence and Machine Learning Systems](https://www.transformed2succeed.com/courses/linux-for-ai-ml-systems/)**,
+**[Linux for AI (SI) and Machine Learning Systems](https://www.transformed2succeed.com/courses/linux-for-ai-ml-systems/)**,
 course 1 of 12 in *Zero to AI/ML Systems Engineering*. Module 1 is a free preview.
 
 📚 **Part of the T2S course library at [transformed2succeed.com/membership](https://www.transformed2succeed.com/membership).**
