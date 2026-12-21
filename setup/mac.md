@@ -32,8 +32,8 @@ Your prompt changes to `ubuntu@ailab:~$`. You're now in Linux.
 
 ```bash
 sudo apt update && sudo apt install -y git python3
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+cd linux-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
 ## Daily use

@@ -20,7 +20,7 @@
 ## Lab setup: get the repo, start the slow server
 
 ```bash
-cd ~/linux-for-ai-ml && git pull        # new here? clone it first: see setup/README.md
+cd ~/linux-for-ai-ml-systems && git pull        # new here? clone it first: see setup/README.md
 bash setup/doctor.sh
 cd modules/module-3/scripts && bash start_lab.sh
 cd ~/slow-server && cat README-FIRST.txt
@@ -29,6 +29,7 @@ cd ~/slow-server && cat README-FIRST.txt
 > Cloned before Dec 21, 2026 and `git pull` says the branches have diverged? The repo's
 > history was cleaned up. Run this once: `git fetch && git reset --hard origin/main`
 > (your lab folders in `~` are not touched).
+> Your folder is still called `~/linux-for-ai-ml`? Rename it once: `mv ~/linux-for-ai-ml ~/linux-for-ai-ml-systems`
 
 Three programs are now running in the background. One of them is the model
 server you must keep alive. Ask it a question and time it:
@@ -196,7 +197,7 @@ Score: 3 / 3
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-3/scripts && bash start_lab.sh --reset
+cd ~/linux-for-ai-ml-systems/modules/module-3/scripts && bash start_lab.sh --reset
 ```
 
 Goal: find all three, rescue the server and clean up in under 5 minutes.

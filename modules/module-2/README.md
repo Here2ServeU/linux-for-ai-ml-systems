@@ -29,19 +29,20 @@ Most training jobs that die at 97% were already doomed before they started.
 Already cloned the repo for Module 1? Get the Module 2 files:
 
 ```bash
-cd ~/linux-for-ai-ml && git pull
+cd ~/linux-for-ai-ml-systems && git pull
 bash setup/doctor.sh
 ```
 
 > Cloned before Dec 21, 2026 and `git pull` says the branches have diverged? The repo's
 > history was cleaned up. Run this once: `git fetch && git reset --hard origin/main`
 > (your lab folders in `~` are not touched).
+> Your folder is still called `~/linux-for-ai-ml`? Rename it once: `mv ~/linux-for-ai-ml ~/linux-for-ai-ml-systems`
 
 New here? Follow [setup/README.md](../../setup/README.md), then clone:
 
 ```bash
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+cd linux-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
 ## Try it: the small moves from each section
@@ -80,7 +81,7 @@ rm demo.txt .env
 ### Step 1 · Build the job, read the briefing
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts && python3 make_job.py
+cd ~/linux-for-ai-ml-systems/modules/module-2/scripts && python3 make_job.py
 cd ~/ai-job && cat README-FIRST.txt
 ```
 
@@ -192,7 +193,7 @@ bash train.sh
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-2/scripts && python3 make_job.py --reset
+cd ~/linux-for-ai-ml-systems/modules/module-2/scripts && python3 make_job.py --reset
 ```
 
 Goal: GO in under 5 minutes, without losing a single checkpoint.

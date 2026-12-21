@@ -29,8 +29,8 @@ Where AI files usually live: `~/.cache/huggingface` (downloads), `/opt/models` (
 Run this inside your Linux shell (no Linux yet? [setup/README.md](../../setup/README.md)):
 
 ```bash
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+cd linux-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
 Codespaces users: the repo is already cloned. Just run the doctor.
@@ -123,7 +123,7 @@ copy, like you just did with `sha256sum`. Measure, prove, then delete.
 ### Practice again
 
 ```bash
-cd ~/linux-for-ai-ml/modules/module-1/scripts && python3 make_server.py --reset
+cd ~/linux-for-ai-ml-systems/modules/module-1/scripts && python3 make_server.py --reset
 ```
 
 Goal: solve all three in under 5 minutes.

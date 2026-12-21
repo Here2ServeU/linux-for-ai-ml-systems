@@ -32,8 +32,8 @@ In the Ubuntu window:
 ```bash
 sudo apt update && sudo apt install -y git python3
 cd ~
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+cd linux-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
 Clone into `~` (your Linux home), **not** `/mnt/c/...`. Files on the Windows drive
@@ -45,7 +45,7 @@ Install VS Code on Windows (https://code.visualstudio.com) and add the **WSL**
 extension. Then, inside Ubuntu, run:
 
 ```bash
-cd ~/linux-for-ai-ml && code .
+cd ~/linux-for-ai-ml-systems && code .
 ```
 
 VS Code opens connected to Linux. Its terminal is your Ubuntu shell.

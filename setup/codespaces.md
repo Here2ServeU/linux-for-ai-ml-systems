@@ -7,7 +7,7 @@ Nothing to install, and it works on locked-down work or school laptops.
 
 ## Steps
 
-1. Open https://github.com/Here2ServeU/linux-for-ai-ml
+1. Open https://github.com/Here2ServeU/linux-for-ai-ml-systems
 2. Click **Code → Codespaces → Create codespace on main**
 3. Wait 1-2 minutes. The doctor runs on its own the first time.
 4. To run it again, in the terminal at the bottom:

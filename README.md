@@ -34,11 +34,12 @@ Every module: short sections, one idea each, and a lab that scores you **3 / 3**
 | 2 | `cd modules/module-2/scripts && python3 make_job.py` | `bash preflight.sh` in `~/ai-job` |
 | 3 | `cd modules/module-3/scripts && bash start_lab.sh` | `bash check_answers.sh ...` in `~/slow-server` |
 
-Already cloned? Get the newest labs with `cd ~/linux-for-ai-ml && git pull`.
+Already cloned? Get the newest labs with `cd ~/linux-for-ai-ml-systems && git pull`.
 
 > Cloned before Dec 21, 2026 and `git pull` says the branches have diverged? The repo's
 > history was cleaned up. Run this once: `git fetch && git reset --hard origin/main`
 > (your lab folders in `~` are not touched).
+> Your folder is still called `~/linux-for-ai-ml`? Rename it once: `mv ~/linux-for-ai-ml ~/linux-for-ai-ml-systems`
 
 ## Start in 3 steps
 
@@ -58,8 +59,8 @@ with the Linux shell (VS Code is optional).
 **2. Get the repo and check your machine**
 
 ```bash
-git clone https://github.com/Here2ServeU/linux-for-ai-ml
-cd linux-for-ai-ml && bash setup/doctor.sh
+git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+cd linux-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
 Every line should say `OK`.
@@ -82,7 +83,7 @@ cd ~/ai-server && cat README-FIRST.txt
 ## Repo map
 
 ```
-linux-for-ai-ml/
+linux-for-ai-ml-systems/
 ├── setup/              # doctor.sh + how to get Linux on any computer
 ├── modules/
 │   ├── module-1/       # The Machine Under Your Model: make_server.py, check_answers.sh

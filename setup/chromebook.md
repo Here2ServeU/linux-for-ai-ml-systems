@@ -11,8 +11,8 @@ Most Chromebooks from 2019 or later can run Debian Linux built in.
 
    ```bash
    sudo apt update && sudo apt install -y git python3
-   git clone https://github.com/Here2ServeU/linux-for-ai-ml
-   cd linux-for-ai-ml && bash setup/doctor.sh
+   git clone https://github.com/Here2ServeU/linux-for-ai-ml-systems
+   cd linux-for-ai-ml-systems && bash setup/doctor.sh
    ```
 
 Later, open **Terminal** from the app launcher and pick **penguin**.
