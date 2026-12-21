@@ -26,6 +26,10 @@ cd modules/module-3/scripts && bash start_lab.sh
 cd ~/slow-server && cat README-FIRST.txt
 ```
 
+> Cloned before Dec 21, 2026 and `git pull` says the branches have diverged? The repo's
+> history was cleaned up. Run this once: `git fetch && git reset --hard origin/main`
+> (your lab folders in `~` are not touched).
+
 Three programs are now running in the background. One of them is the model
 server you must keep alive. Ask it a question and time it:
 

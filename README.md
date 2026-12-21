@@ -36,6 +36,10 @@ Every module: short sections, one idea each, and a lab that scores you **3 / 3**
 
 Already cloned? Get the newest labs with `cd ~/linux-for-ai-ml && git pull`.
 
+> Cloned before Dec 21, 2026 and `git pull` says the branches have diverged? The repo's
+> history was cleaned up. Run this once: `git fetch && git reset --hard origin/main`
+> (your lab folders in `~` are not touched).
+
 ## Start in 3 steps
 
 **1. Get a Linux shell** (pick one — details in [setup/README.md](setup/README.md))
