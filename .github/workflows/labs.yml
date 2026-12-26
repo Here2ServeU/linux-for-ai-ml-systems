@@ -126,7 +126,8 @@ jobs:
           bash check_answers.sh embed-reindex cache-warmer "$P" | tee out.txt
           grep -q 'Score: 3 / 3' out.txt
           grep -q 'Server rescued' out.txt
-          bash ask.sh | grep -qE '"latency_ms": 4[0-9],'
+          bash ask.sh | tee answer.txt
+          python3 -c 'import json; ms = json.load(open("answer.txt"))["latency_ms"]; assert ms < 200, ms'   # it was about 2000
 
       - name: Clean up and reset work
         run: |
