@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lesson 1 lab: build a small, realistic AI model server you've never seen.
+Lessons 1 and 2 lab: build a small, realistic AI model server you've never seen.
 
     python3 make_server.py            # build ~/ai-server
     python3 make_server.py --reset    # wipe and rebuild it (practice again)
@@ -136,7 +136,7 @@ Sizes are scaled: 1 MB here stands for 1 GB on a real server.
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build the Lesson 1 practice server.")
+    ap = argparse.ArgumentParser(description="Build the practice server.")
     ap.add_argument("--dir", default=str(Path.home() / "ai-server"),
                     help="where to build it (default: ~/ai-server)")
     ap.add_argument("--reset", action="store_true",

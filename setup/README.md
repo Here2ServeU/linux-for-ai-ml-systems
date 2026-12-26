@@ -23,7 +23,7 @@ bash setup/doctor.sh
   If one is missing, the doctor prints the one command that adds it.
 - **VS Code**: optional. All labs run in a plain terminal. If you like VS Code,
   each guide shows how to point it at your Linux shell.
-- **A GPU**: not needed for Lessons 1-3.
+- **A GPU**: not needed for Lessons 1-5.
 
 ## Why not just use the Mac terminal or Git Bash?
 

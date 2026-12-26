@@ -86,7 +86,7 @@ done
 if [ -z "$missing" ]; then ok "core tools (du df find grep sed sort head sha256sum)"
 else bad "core tools, missing:$missing" "$install coreutils findutils grep sed"; fi
 
-# 5. Tools for Lessons 2 and 3 (permissions, processes)
+# 5. Tools for Lessons 3 to 5 (permissions, processes)
 missing=""
 for t in stat chmod ps pgrep pkill kill free top setsid; do
   command -v "$t" >/dev/null 2>&1 || missing="$missing $t"
@@ -102,11 +102,11 @@ else
   bad "free disk in \$HOME: $((free_kb / 1024)) MB (need 1 GB)" "du -sh ~/* | sort -h, then clean up the biggest thing"
 fi
 
-# Optional: GPU (not needed for Lessons 1-3)
+# Optional: GPU (not needed for Lessons 1-5)
 if command -v nvidia-smi >/dev/null 2>&1; then
   info "GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
 else
-  info "no NVIDIA GPU found (fine: Lessons 1-3 run on CPU)"
+  info "no NVIDIA GPU found (fine: Lessons 1-5 run on CPU)"
 fi
 
 echo

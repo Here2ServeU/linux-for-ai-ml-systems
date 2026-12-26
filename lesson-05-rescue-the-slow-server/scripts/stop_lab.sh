@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clean up the Lesson 3 lab: stop every lab process, polite first, force last.
+# Clean up the Lesson 5 lab: stop every lab process, polite first, force last.
 #   bash stop_lab.sh
 
 # Running = a live process with that exact name (zombies don't count).

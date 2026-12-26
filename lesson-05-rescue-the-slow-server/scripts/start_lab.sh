@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 3 lab: start the slow server.
+# Lesson 5 lab: start the slow server.
 #   bash start_lab.sh           # start it (builds ~/slow-server)
 #   bash start_lab.sh --reset   # stop everything and start fresh (practice again)
 # Environment: LAB_DIR (default ~/slow-server), LAB_PORT (default 8000)

@@ -2,15 +2,20 @@
 
 | Word | Plain words | Lesson |
 |---|---|:-:|
-| **File** | Data saved on the disk | 1 |
-| **Process** | A program that's running now | 1 |
+| **File** | Something saved on disk | 1 |
+| **Process** | A program that is running | 1 |
 | **Path** | The address of a file, like `/home/you/notes.txt` | 1 |
-| **Pipe** | Sends one command's answer into the next command | 1 |
-| **Checkpoint** | A saved copy of a model during training | 2 |
-| **Permission** | Who may read, change or run a file | 2 |
-| **Environment variable** | A setting a program can read, kept outside its files | 2 |
-| **Pre-flight** | Checks you do before you start | 2 |
-| **PID** | The number of a running process | 3 |
-| **Signal** | A message you send to a process, like "please stop" | 3 |
-| **Service** | A program the system keeps running for you | 3 |
-| **systemd** | The Linux part that starts services and watches them | 3 |
+| **Flag** | An option that changes how a command works, like `-lh` | 1 |
+| **Pipe** | Sends one command's answer to the next command | 2 |
+| **Checksum** | A fingerprint for a file | 2 |
+| **grep** | Finds words inside files | 2 |
+| **du** | Shows how much space things use | 2 |
+| **Checkpoint** | A saved copy of training progress | 3 |
+| **Permission** | Who can read, write or run a file | 3 |
+| **Owner** | The user a file belongs to | 3 |
+| **Environment variable** | A setting a program reads when it starts | 4 |
+| **.env** | A private file for settings and keys | 4 |
+| **.gitignore** | A list of files Git must skip | 4 |
+| **PID** | The ID number of a running program | 5 |
+| **Signal** | A message sent to a program | 5 |
+| **systemd** | The Linux tool that starts and restarts services | 5 |

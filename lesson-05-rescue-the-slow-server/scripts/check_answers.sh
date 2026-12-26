@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 3 grader. Run it from inside ~/slow-server:
+# Lesson 5 grader. Run it from inside ~/slow-server:
 #   bash check_answers.sh <cpu-name> <memory-name> <server-pid>
 # Names are stored as sha256 fingerprints, so reading this file won't spoil them.
 

@@ -14,8 +14,7 @@ You need no IT experience. Never opened a terminal? Good, you're who this is for
 
 ## The promise
 
-> By the end, you walk onto a server you've never seen, find what's wrong, check a job before it wastes a GPU hour, and
-> rescue a slow model without stopping it.
+> By the end, you can walk onto a server you have never seen, find what is wrong, get a job ready to run, and keep a model alive.
 
 ## The one picture
 
@@ -23,19 +22,23 @@ You need no IT experience. Never opened a terminal? Good, you're who this is for
 
 | Station | What happens | Lesson |
 |---|---|:-:|
-| **1. Read the machine** | A model at rest is a file. Find it, measure it, prove it | 1 |
-| **2. Check before you run** | Space, owner, secret. Then press go | 2 |
-| **3. Rescue the process** | A model at work is a process. Find it, watch it, stop what's hurting it | 3 |
+| **1. Know the house** | Files, folders, and what a command says | 1 |
+| **2. Measure** | What's big, what's wrong, what's doubled? | 2 |
+| **3. Check space and owner** | Will it fit? Can it read its data? | 3 |
+| **4. Lock the key** | Keep it private. Then GO | 4 |
+| **5. Rescue** | Find it, watch it, stop it. Polite first | 5 |
 
-## The journey: 3 lessons
+## The journey: 5 lessons, 115 minutes
 
-| Lesson | Title | Core idea | You do |
-|:-:|---|---|---|
-| 1 | [The Machine Under Your Model](lesson-01-the-machine-under-your-model/README.md) | *File at rest. Process at work.* | Find 3 problems on a server you've never seen |
-| 2 | [Feed the Model](lesson-02-feed-the-model/README.md) | *Space. Owner. Secret.* | Take a training job from NO-GO to GO |
-| 3 | [Keep It Alive](lesson-03-keep-it-alive/README.md) | *Find it. Watch it. Stop it. Polite first.* | Rescue a slow server, and keep the model alive |
+| Lesson | Title | Core idea | You do | Time |
+|:-:|---|---|---|:-:|
+| 1 | [The Machine Under Your Model](lesson-01-the-machine-under-your-model/README.md) | *A model is a file you can measure, and a process when it runs.* | Build a server, and find your way around | 20 min |
+| 2 | [Find What Is Wrong](lesson-02-find-what-is-wrong/README.md) | *Measure before you move anything.* | Find its 3 problems, and fix them | 25 min |
+| 3 | [Space and Owner](lesson-03-space-and-owner/README.md) | *The job did not die at 97%. It was doomed at 0%.* | Get two green checks before a run | 20 min |
+| 4 | [Secrets and the Pre-Flight](lesson-04-secrets-and-the-pre-flight/README.md) | *Copy, prove, then delete. Never the other way round.* | Take a job from NO-GO to GO | 20 min |
+| 5 | [Rescue the Slow Server](lesson-05-rescue-the-slow-server/README.md) | *Ask first. Force last.* | Rescue a slow server, with the model up | 30 min |
 
-Go at your own pace. Every lesson ends with a lab that scores you **3 / 3**. Tick each one off in [PROGRESS.md](PROGRESS.md).
+**20 + 25 + 20 + 20 + 30 = 115 minutes.** Setup is outside the clock. Tick each lesson off in [PROGRESS.md](PROGRESS.md).
 
 ## What this course is, and isn't
 
@@ -53,13 +56,15 @@ This course does not teach all of Linux. It teaches the Linux you need when an A
 
 ## Check your work
 
-| Lesson | Build the lab | Score it |
+| Lessons | Build the lab | Score it |
 |:-:|---|---|
-| 1 | `cd ~/linux-for-ai-ml-systems/lesson-01-the-machine-under-your-model/scripts && python3 make_server.py` | `bash check_answers.sh ...` in `~/ai-server` |
-| 2 | `cd ~/linux-for-ai-ml-systems/lesson-02-feed-the-model/scripts && python3 make_job.py` | `bash preflight.sh` in `~/ai-job` |
-| 3 | `cd ~/linux-for-ai-ml-systems/lesson-03-keep-it-alive/scripts && bash start_lab.sh` | `bash check_answers.sh ...` in `~/slow-server` |
+| 1, 2 | `cd ~/linux-for-ai-ml-systems/lesson-01-the-machine-under-your-model/scripts && python3 make_server.py` | `bash check_answers.sh ...` in `~/ai-server` |
+| 3, 4 | `cd ~/linux-for-ai-ml-systems/lesson-03-space-and-owner/scripts && python3 make_job.py` | `bash preflight.sh` in `~/ai-job` |
+| 5 | `cd ~/linux-for-ai-ml-systems/lesson-05-rescue-the-slow-server/scripts && bash start_lab.sh` | `bash check_answers.sh ...` in `~/slow-server` |
+| All | | `bash setup/ready.sh`, or `make ready` |
 
-Watching a video that says `modules/module-1`? Those commands still work. Module 1 is now Lesson 1.
+Watching a video that says `modules/module-1`? Those commands still work. Module 1 is Lessons 1 and 2, Module 2 is Lessons 3
+and 4, and Module 3 is Lesson 5.
 
 Keep the [cheat sheet](docs/cheatsheet.md) and the [glossary](GLOSSARY.md) open in a second tab.
 
