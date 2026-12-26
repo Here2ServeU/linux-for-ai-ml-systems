@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  module-1:
+  lesson-1:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +15,7 @@ jobs:
         run: bash setup/doctor.sh
 
       - name: Build the server
-        run: cd modules/module-1/scripts && python3 make_server.py
+        run: cd lesson-01-the-machine-under-your-model/scripts && python3 make_server.py
 
       - name: Missions match the slides
         working-directory: /home/runner/ai-server
@@ -35,9 +35,9 @@ jobs:
           grep -q 'Score: 3 / 3' out.txt
 
       - name: Reset works
-        run: cd modules/module-1/scripts && python3 make_server.py --reset
+        run: cd lesson-01-the-machine-under-your-model/scripts && python3 make_server.py --reset
 
-  module-2:
+  lesson-2:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
         run: bash setup/doctor.sh
 
       - name: Build the job
-        run: cd modules/module-2/scripts && python3 make_job.py
+        run: cd lesson-02-feed-the-model/scripts && python3 make_job.py
 
       - name: Pre-flight refuses at 0 / 3
         working-directory: /home/runner/ai-job
@@ -62,7 +62,7 @@ jobs:
           cd /home/runner/ai-job && rm -r checkpoints/run-07
           bash preflight.sh > out.txt || true
           grep -q 'Data lost' out.txt
-          cd $GITHUB_WORKSPACE/modules/module-2/scripts && python3 make_job.py --reset
+          cd $GITHUB_WORKSPACE/lesson-02-feed-the-model/scripts && python3 make_job.py --reset
 
       - name: Fix Space, Owner, Secret and score 3 / 3
         working-directory: /home/runner/ai-job
@@ -91,7 +91,7 @@ jobs:
           grep -q 'NO-GO. Owner' out.txt || grep -q '\[NO-GO\] Owner' out.txt
           grep -q 'Score: 2 / 3' out.txt
 
-  module-3:
+  lesson-3:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -100,7 +100,7 @@ jobs:
         run: bash setup/doctor.sh
 
       - name: Start the slow server
-        run: cd modules/module-3/scripts && bash start_lab.sh
+        run: cd lesson-03-keep-it-alive/scripts && bash start_lab.sh
 
       - name: Missions match the guide
         working-directory: /home/runner/slow-server
@@ -132,5 +132,28 @@ jobs:
         run: |
           set -e
           bash /home/runner/slow-server/stop_lab.sh
-          cd modules/module-3/scripts && bash start_lab.sh && bash start_lab.sh --reset
+          cd lesson-03-keep-it-alive/scripts && bash start_lab.sh && bash start_lab.sh --reset
           bash /home/runner/slow-server/stop_lab.sh
+
+  short-paths:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The commands from the videos still work
+        run: |
+          set -e
+          (cd modules/module-1/scripts && python3 make_server.py && python3 make_server.py --reset)
+          (cd modules/module-2/scripts && python3 make_job.py)
+          (cd modules/module-3/scripts && bash start_lab.sh)
+          bash ~/slow-server/stop_lab.sh
+
+      - name: Every link to a file in this repo works
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          bad = [f"{p}: {l}" for p in Path(".").rglob("*.md") for l in re.findall(r"\]\(([^)#\s]+)", p.read_text(encoding="utf-8"))
+                 if not l.startswith("http") and not (p.parent / l).exists()]
+          sys.exit("\n".join(bad) if bad else 0)
+          PY

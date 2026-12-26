@@ -10,7 +10,7 @@ Ten minutes, once. Every command in this course then runs the same way.
 | Already on Linux (Ubuntu, Debian, Fedora, Arch, …) | Your own terminal | [linux.md](linux.md) |
 | Chromebook | Built-in Linux development environment | [chromebook.md](chromebook.md) |
 
-Done when this prints `All 5 checks OK`:
+Done when this prints `All 6 checks OK`:
 
 ```bash
 bash setup/doctor.sh
@@ -23,7 +23,7 @@ bash setup/doctor.sh
   If one is missing, the doctor prints the one command that adds it.
 - **VS Code**: optional. All labs run in a plain terminal. If you like VS Code,
   each guide shows how to point it at your Linux shell.
-- **A GPU**: not needed for Modules 1-3.
+- **A GPU**: not needed for Lessons 1-3.
 
 ## Why not just use the Mac terminal or Git Bash?
 
@@ -39,5 +39,5 @@ browser, and the course works the same there.
 
 ---
 
-📚 Part of **Linux for AI-ML Systems**, a T2S course. Subscribe at
+📚 Part of **Linux for AI/ML Systems**, a T2S course. Subscribe at
 **[transformed2succeed.com/membership](https://www.transformed2succeed.com/membership)** for access to all courses.

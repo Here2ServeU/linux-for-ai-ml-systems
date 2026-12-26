@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Module 3 lab processes. You don't run this by hand: start_lab.sh does.
+Lesson 3 lab processes. You don't run this by hand: start_lab.sh does.
 
     python3 lab_procs.py server   # llm-serve: the model server you must keep alive
     python3 lab_procs.py burner   # embed-reindex: stuck in a loop, burns a full CPU core

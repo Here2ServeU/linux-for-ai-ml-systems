@@ -18,13 +18,13 @@ Wants=network-online.target
 User=llm
 Group=llm
 WorkingDirectory=/opt/llm-serve
-# Secrets come from a locked file (chmod 600), not from this unit (Module 2)
+# Secrets come from a locked file (chmod 600), not from this unit (Lesson 2)
 EnvironmentFile=/etc/llm-serve/env
 ExecStart=/opt/llm-serve/venv/bin/python -m server --config /opt/llm-serve/configs/serve.yaml
 # Bring it back if it crashes, but not in a tight loop
 Restart=on-failure
 RestartSec=5
-# Polite first: SIGTERM, wait 30 s, then SIGKILL (Module 3, section 3.3)
+# Polite first: SIGTERM, wait 30 s, then SIGKILL (Lesson 3, Section 3)
 KillSignal=SIGTERM
 TimeoutStopSec=30
 
