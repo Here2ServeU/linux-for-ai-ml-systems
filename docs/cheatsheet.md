@@ -60,7 +60,7 @@
 
 ---
 
-## Lesson 2 · Before one GPU hour: Space, Owner, Secret
+## Lessons 3 and 4 · Before one GPU hour: Space, Owner, Secret
 
 | Command | What it does |
 |---|---|
@@ -79,7 +79,7 @@
 | `cp -a src dst` · `rsync -a src/ dst/` | Copy, keeping times and permissions |
 | `sha256sum -c SHA256SUMS` | Prove every copy matches. **Then** delete |
 
-## Lesson 3 · Find it, watch it, stop it
+## Lesson 5 · Find it, watch it, stop it
 
 | Command | What it does |
 |---|---|

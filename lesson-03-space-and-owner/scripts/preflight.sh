@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 2 pre-flight. Run it from inside ~/ai-job:
+# Lessons 3 and 4 pre-flight. Run it from inside ~/ai-job:
 #   bash preflight.sh
 # Three checks before one GPU hour: Space, Owner, Secret. GO only at 3 / 3.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lesson 2 lab: build a training job that is NOT ready to run.
+Lessons 3 and 4 lab: build a training job that is NOT ready to run.
 
     python3 make_job.py            # build ~/ai-job (and its archive ~/ai-archive)
     python3 make_job.py --reset    # wipe both and rebuild (practice again)
@@ -167,7 +167,7 @@ def wipe(path: Path) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build the Lesson 2 training job.")
+    ap = argparse.ArgumentParser(description="Build the training job for Lessons 3 and 4.")
     ap.add_argument("--dir", default=str(Path.home() / "ai-job"),
                     help="where to build the job (default: ~/ai-job)")
     ap.add_argument("--archive", default=str(Path.home() / "ai-archive"),

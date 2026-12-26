@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 1 grader. Run it from inside ~/ai-server:
+# Lesson 2 grader. Run it from inside ~/ai-server:
 #   bash check_answers.sh <biggest-folder> <broken-config> <duplicate-file>
 # Answers are stored as sha256 fingerprints, so reading this file won't spoil them.
 

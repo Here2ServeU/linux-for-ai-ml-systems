@@ -1,42 +1,43 @@
-# Lesson 3: Keep It Alive
+# Lesson 5: Rescue the Slow Server
 
-Free, on your own computer · go at your own pace
+30 minutes · free, on your own computer
 
-> **Core idea:** Find it. Watch it. Stop it. Polite first.
+> **Core idea:** Ask first. Force last.
 
 **Before you start:** open your Linux terminal, and get the newest labs: `cd ~/linux-for-ai-ml-systems && git pull`
-**Remember this?** What three things do you check before a run? *(Space, owner, secret.)*
+**Remember this?** When is it safe to delete the original? *(After the copy's fingerprint matches.)*
 Type every command inside **Linux**, exactly as written. On Windows that's Ubuntu. On a Mac it's your `ailab` machine.
 
 ## The story
 
-Your model answers, but it takes two seconds to say hello. The fan is screaming.
-Something else is running on that server, and it won't share.
+The party is too loud. You could cut the power to the whole street. Or you could ask one person to turn the music
+down.
 
-**Your station:** the third one. You **rescue the process**.
+**Your station:** the fifth one. You **rescue** the server, politely.
 
 ```text
-read the machine -> check before you run -> [RESCUE THE PROCESS]
+know the house -> measure -> check space + owner -> lock the key -> [RESCUE]
 ```
 
 **Three steps today:**
 
-1. **Find it:** who's using the computer?
-2. **Watch it:** is it getting better or worse?
-3. **Stop it:** ask first, force last
+1. **Find it:** `ps aux` and `pgrep`
+2. **Watch it:** `top`, `free -h`, and `nvidia-smi` if there is a GPU
+3. **Stop it:** `kill` asks, and `kill -9` forces
 
-## Your plan
+## Your 30 minutes
 
-| Section | The one idea |
-|---|---|
-| 1. Meet the Process | Every running program has a number, its PID |
-| 2. Watch It Work | CPU, memory and GPU, live |
-| 3. Stop It Safely | Ask with `kill`. Force with `kill -9`, last |
-| 4. Keep It Running | `systemd` starts it, watches it, and brings it back |
+| Section | Time |
+|---|:-:|
+| 1. Meet the Process | 4 min |
+| 2. Watch It Work | 4 min |
+| 3. Stop It Safely | 4 min |
+| 4. Keep It Running | 4 min |
+| 5. Lab and checkpoint | 14 min |
 
 ---
 
-## 1. Meet the Process
+## 1. Meet the Process (4 min)
 
 A running model is a **process**. Each process has its own number, a **PID**.
 
@@ -52,13 +53,11 @@ ps aux --sort=-%cpu | head -5
 
 | Word | Plain words |
 |---|---|
-| **PID** | The number of a running process |
-| **Signal** | A message you send to a process, like "please stop" |
-| **Service** | A program the system keeps running for you |
+| **PID** | The ID number of a running program |
+| **Signal** | A message sent to a program |
+| **systemd** | The Linux tool that starts and restarts services |
 
-One more, for later in this lesson: **systemd**: the Linux part that starts services and watches them.
-
-## 2. Watch It Work
+## 2. Watch It Work (4 min)
 
 | Command | What it shows |
 |---|---|
@@ -72,7 +71,7 @@ One more, for later in this lesson: **systemd**: the Linux part that starts serv
 free -h
 ```
 
-## 3. Stop It Safely
+## 3. Stop It Safely (4 min)
 
 Practice on a program that does nothing but sleep:
 
@@ -95,7 +94,7 @@ The `&` runs it in the background. `$!` is the PID of the last background job. *
 **Ask first, force last.** A program that you ask can save its work. A program that you force can't, and it may leave
 half-written files behind.
 
-## 4. Keep It Running
+## 4. Keep It Running (4 min)
 
 On a real server, nobody starts the model by hand. **systemd** does it, and brings it back after a crash.
 
@@ -117,18 +116,50 @@ To read a service's diary, use `journalctl -u cron -n 20`.
 
 ---
 
-## Lab
+---
 
-**Your job:** rescue a slow server, and keep the model alive.
+## Break it, then fix it
 
-Start the slow server, and read its note:
+Let's stop the **wrong** program on purpose. Start the slow server:
 
 ```bash
-cd ~/linux-for-ai-ml-systems/lesson-03-keep-it-alive/scripts && bash start_lab.sh
+cd ~/linux-for-ai-ml-systems/lesson-05-rescue-the-slow-server/scripts && bash start_lab.sh
+cd ~/slow-server
+pkill llm-serve
+sleep 1; bash ask.sh
+```
+
+**You should see:**
+
+```text
+llm-serve is not answering on port 8000
+```
+
+That was the model. On a real server, every user just lost it. What's missing?
+
+```bash
+pgrep -a llm-serve
+```
+
+Nothing. It's gone. Start it all again:
+
+```bash
+cd ~/linux-for-ai-ml-systems/lesson-05-rescue-the-slow-server/scripts && bash start_lab.sh --reset
+```
+
+**Check the name before you stop anything.** It takes two seconds.
+
+## Lab (14 min)
+
+**Your job:** stop the two troublemakers, and keep the model up.
+
+The slow server is running from the last step. Read its note:
+
+```bash
 cd ~/slow-server && cat README-FIRST.txt
 ```
 
-Three programs are now running. One is the model you must keep alive. Ask it a question, and time it:
+Three programs are running. One is the model you must keep alive. Ask it a question, and time it:
 
 ```bash
 time bash ask.sh
@@ -174,8 +205,6 @@ pgrep -a llm-serve
 The first number is the PID. Yours will differ from anyone else's. **This is the one you must not stop.**
 </details>
 
-## Break it, then fix it
-
 Now rescue it. Get the PIDs, and ask both troublemakers to stop. Put in **your** numbers:
 
 ```bash
@@ -219,23 +248,45 @@ time bash ask.sh
 Score: 3 / 3
 ```
 
-Three rescue checks follow, and `latency_ms` is now about 40. Fast again. Then clean up:
+Three rescue checks follow, and `latency_ms` is now about 40. Fast again.
+
+**Now the finish line for the whole course.** Ask while the model is still up:
+
+```bash
+bash ~/linux-for-ai-ml-systems/setup/ready.sh
+```
+
+*(Or `make ready` in the course folder.)* **You should see:**
+
+```text
+Ready for Python for AI/ML Systems?
+
+  [OK]   1  find your way around a machine
+  [OK]   2  find what's wrong, prove it, fix it
+  [OK]   3  check space and owner before a run
+  [OK]   4  keep a key private, and get to GO
+  [OK]   5  rescue a slow server, with the model still up
+
+GREEN: you're ready for Python for AI/ML Systems.
+```
+
+A `[TODO]` line tells you which lesson to finish. Then clean up:
 
 ```bash
 bash stop_lab.sh
 ```
 
-Want to go again? `cd ~/linux-for-ai-ml-systems/lesson-03-keep-it-alive/scripts && bash start_lab.sh --reset`. Try to finish in 5 minutes.
+Want to go again? `cd ~/linux-for-ai-ml-systems/lesson-05-rescue-the-slow-server/scripts && bash start_lab.sh --reset`. Try to finish in 5 minutes.
 
 ## Stuck?
 
 | You see | What it means | Do this |
 |---|---|---|
-| `Is port 8000 busy?` | Another program is using that door | Use another one: `LAB_PORT=8010 bash start_lab.sh --reset`, then `LAB_PORT=8010 bash ask.sh` |
 | `No such process` | It already stopped, or the PID is wrong | Look again with `pgrep -a` |
 | `cache-warmer` is still there | It ignored your polite request | That's the point. Check the PID, then `kill -9` |
 | `[MISS]` on Mission 3 | That PID isn't the model's | Run `pgrep -a llm-serve`, and use the first number |
 | `This lab needs a Linux shell` | You're in the Mac terminal or Git Bash | Open Ubuntu, or your `ailab` machine |
+| `[TODO] 5` after you stopped the lab | `ready` looks for a running model | Run `ready` before `stop_lab.sh` |
 
 Stuck for 15 minutes? Switch to [Codespaces](../setup/codespaces.md). It runs in your browser.
 
@@ -248,13 +299,13 @@ Stuck for 15 minutes? Switch to [Codespaces](../setup/codespaces.md). It runs in
 
 ## Self-check
 
-1. The model is slow and the fan is loud. What do you type first?
-2. Why is `kill -9` the last move?
+1. Why is `kill -9` the last move?
+2. What brings a crashed service back?
 
 <details><summary>Answers</summary>
 
-1. `ps aux --sort=-%cpu | head`, or `top`. Find it before you do anything.
-2. The program can't save its work or clean up.
+1. The program gets no chance to save its work or clean up.
+2. systemd, when the unit file has a `Restart=` rule.
 </details>
 
 ## Teach it back
@@ -263,18 +314,10 @@ Say it to someone in one sentence, in your own words. Start with: "Find it, watc
 
 ## Your win
 
-**You rescued a server, and the model never went down.** You finished the course.
+**You can find, feed, and rescue a model server.** You finished the course.
 
-| Lesson | The move |
-|:-:|---|
-| 1 | **Find** it: measure, prove, then act |
-| 2 | **Check** it: space, owner, secret |
-| 3 | **Rescue** it: find it, watch it, stop it, polite first |
-
-First question on any broken server, forever: **file problem, or process problem?**
-
-**Next course:** [Python for AI/ML Systems](https://github.com/Here2ServeU/python-for-ai-ml-systems). You'll build something that runs
-on a machine like this one.
+**Next course:** [Python for AI/ML Systems](https://github.com/Here2ServeU/python-for-ai-ml-systems). You'll build something that
+runs on a machine like this one.
 
 ---
 
